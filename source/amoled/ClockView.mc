@@ -158,25 +158,15 @@ class ClockView extends WatchUi.WatchFace {
         }
 
         if (_isAwake) {
-            var accentColor = config.getAccentColor(hour, minute, second);
-            drawSecondHand(dc, second, accentColor);
+            // Draw the second hand, using the pre-calculated coordinates for the current second
+            dc.setColor(config.getAccentColor(hour, minute, second), Graphics.COLOR_TRANSPARENT);
+            var sd = shapes.secondData[second];
+            dc.fillPolygon([[sd[2], sd[3]], [sd[4], sd[5]], [sd[6], sd[7]], [sd[8], sd[9]]]);
+            dc.fillCircle(sd[0], sd[1], shapes.secondCircleRadius);
+            // TODO: Add a dot or not?
+            // dc.setColor(config.colors[Config.C_BACKGROUND], Graphics.COLOR_TRANSPARENT);
+            // dc.fillCircle(_screenCenter[0], _screenCenter[1], _clockRadius * 0.01);
         }
-    }
-
-    // Draw the second hand for the given second.
-    // This function has been optimized to use only pre-calculated numbers.
-    private function drawSecondHand(dc as Dc, second as Number, accentColor as Number) as Void {
-        // Use the pre-calculated numbers for the current second
-        var sd = shapes.secondData[second];
-        var coords = [[sd[2], sd[3]], [sd[4], sd[5]], [sd[6], sd[7]], [sd[8], sd[9]]];
-
-        // Draw the second hand
-        dc.setColor(accentColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(coords);
-        dc.fillCircle(sd[0], sd[1], shapes.secondCircleRadius);
-        // TODO: Add a dot or not?
-        // dc.setColor(config.colors[Config.C_BACKGROUND], Graphics.COLOR_TRANSPARENT);
-        // dc.fillCircle(_screenCenter[0], _screenCenter[1], _clockRadius * 0.01);
     }
 } // class ClockView
 
