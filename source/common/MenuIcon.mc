@@ -70,8 +70,12 @@ import Toybox.WatchUi;
                 dc.fillPolygon([[_sx0, _sy0], [_sx0 + _length, _sy0 + _length], [_sx0 + _length, _sy0]]);
             }
         } catch (e) {
-            // Ignore the exception, just print the error message
-            System.println("ERROR: MenuIcon.draw() Exception caught: " + e.getErrorMessage());
+            // Ignore the exception, just print a message
+            var msg = "ERROR: MenuIcon.draw() Exception caught";
+            if (e instanceof Exception) {
+                msg += ": " + e.getErrorMessage();
+            }
+            System.println(msg);
         }
     }
 }
