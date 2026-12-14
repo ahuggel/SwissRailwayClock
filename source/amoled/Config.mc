@@ -38,6 +38,7 @@ class Config {
     public enum Color {
         C_FOREGROUND, 
         C_OUTLINE,
+        C_MARKER,
         C_BACKGROUND, 
         C_TEXT, 
         C_BLUE_NEUTRAL,
@@ -161,7 +162,6 @@ class Config {
 
     private var _values as Array<Number> = new Array<Number>[I_SIZE]; // Values for the configuration items
     private var _hasCapability as Dictionary<Symbol, Boolean>; // Device capabilities
-    private var _foregroundLevel as Number = 0; // Gray level (0-4) of the current foreground color, set in setColors()
 
     // Constructor
     public function initialize() {
@@ -299,11 +299,30 @@ class Config {
         return ret;
     }
 
-    // Return the foreground or outline color (shade of gray) for the current I_BRIGHTNESS or I_DM_CONTRAST (dimmer level) setting
-    // Param color: C_FOREGROUND or C_OUTLINE (0 or 1)
+    // Return the foreground, outline, or marker color (shade of gray) for the current
+    // I_BRIGHTNESS or I_DM_CONTRAST (dimmer level) setting.
+    // Param color: C_FOREGROUND (0), C_OUTLINE (1), or C_MARKER (2)
     // Param id: I_BRIGHTNESS or I_DM_CONTRAST
     public function getSettingColor(color as Color, id as Item) as Number {
-        var idx = color * 5 + _values[id] % 5;
+        var idx;
+        if (C_MARKER == color) {
+            idx = _values[I_MARKER_COLOR] - 1;
+            if (-1 == idx) { // Same as foreground
+                idx = _values[id] % 5;
+            } else if (I_DM_CONTRAST == id) {
+                // Set the marker color for dark mode based on the difference between the marker
+                // color and foreground in light mode
+                // For example, marker color value = gray (2), foreground white (0) => diff = 2
+                idx += _values[I_DM_CONTRAST] - _values[I_BRIGHTNESS];
+                if (idx > 4) {
+                    idx = 4;
+                } else if (idx < 0) {
+                    idx = 0;
+                }
+            }
+        } else {
+            idx = color % 2 * 5 + _values[id] % 5;
+        }
         // Graphics.COLOR_WHITE = 0xffffff, Graphics.COLOR_LT_GRAY = 0xaaaaaa, Graphics.COLOR_DK_GRAY = 0x555555
         return [Graphics.COLOR_WHITE, 0xd4d4d4, Graphics.COLOR_LT_GRAY, 0x808080, Graphics.COLOR_DK_GRAY,
                 0xd4d4d4, Graphics.COLOR_LT_GRAY, 0x808080, Graphics.COLOR_DK_GRAY, 0x333333][idx];
@@ -325,18 +344,20 @@ class Config {
         // Foreground color is based on display mode and the brightness or dimmer setting
         var foreground = Graphics.COLOR_DK_GRAY;
         var outline = 0x333333;
+        var marker = foreground;
         var lvl = 4;
         if (isAwake) {
             var id = M_LIGHT == colorMode ? I_BRIGHTNESS : I_DM_CONTRAST;
             foreground = getSettingColor(C_FOREGROUND, id);
             outline = getSettingColor(C_OUTLINE, id);
+            marker = getSettingColor(C_MARKER, id);
             lvl = getValue(id) % 5;
         }
-        _foregroundLevel = lvl;
         var gray = [0xaaaaaa, 0x9f9f9f, 0x8e8e8e, 0x9a9a9a, 0x777777][lvl];
         colors = [
             foreground,                                              // C_FOREGROUND
             outline,                                                 // C_OUTLINE
+            marker,                                                  // C_MARKER
             Graphics.COLOR_BLACK,                                    // C_BACKGROUND
             gray,                                                    // C_TEXT
             [0x0000ff, 0x0000ec, 0x0000d9, 0x0000bf, 0x000099][lvl], // C_BLUE_NEUTRAL
@@ -351,22 +372,6 @@ class Config {
         ];
 
         return colorMode;
-    }
-
-    // Return the color for the hour and minute tick marks. With "Same as Hands", this is the
-    // foreground color, else the selected shade of gray. If clamp is true, the markers are never
-    // brighter than the hands, so they dim along with them in dark mode and always-on mode.
-    public function getMarkerColor(clamp as Boolean) as Number {
-        var value = getValue(I_MARKER_COLOR);
-        if (0 == value) {
-            return colors[C_FOREGROUND];
-        }
-        var lvl = value - 1;
-        if (clamp and _foregroundLevel > lvl) {
-            lvl = _foregroundLevel;
-        }
-        // Same shades of gray as getSettingColor() uses for the hands
-        return [Graphics.COLOR_WHITE, 0xd4d4d4, Graphics.COLOR_LT_GRAY, 0x808080, Graphics.COLOR_DK_GRAY][lvl];
     }
 
     // Return the accent color for the second hand. If the change color setting is enabled, the 
