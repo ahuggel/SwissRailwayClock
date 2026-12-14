@@ -68,6 +68,8 @@ class SettingsView extends WatchUi.Menu2 {
                 addToggleMenuItem(Config.I_RECOVERY_TIME);
                 addToggleMenuItem(Config.I_STEPS);
                 addToggleMenuItem(Config.I_CALORIES);
+                addMenuItem(Config.I_ACCENT_COLOR);
+                addMenuItem(Config.I_ACCENT_CYCLE);
                 addMenuItem(Config.I_DARK_MODE);
                 //Fallthrough
             case Config.I_DARK_MODE:
@@ -77,8 +79,6 @@ class SettingsView extends WatchUi.Menu2 {
                     addMenuItem(Config.I_DM_OFF);
                 }
                 addMenuItem(Config.I_HIDE_SECONDS);
-                addMenuItem(Config.I_ACCENT_COLOR);
-                addMenuItem(Config.I_ACCENT_CYCLE);
                 Menu2.addItem(new WatchUi.MenuItem(Rez.Strings.Done, Rez.Strings.DoneLabel, Config.I_DONE, {}));
                 break;
         }
@@ -98,6 +98,8 @@ class SettingsView extends WatchUi.Menu2 {
                 deleteAnyItem(Config.I_RECOVERY_TIME);
                 deleteAnyItem(Config.I_STEPS);
                 deleteAnyItem(Config.I_CALORIES);
+                deleteAnyItem(Config.I_ACCENT_COLOR);
+                deleteAnyItem(Config.I_ACCENT_CYCLE);
                 deleteAnyItem(Config.I_DARK_MODE);
                 // Fallthrough
             case Config.I_DARK_MODE:
@@ -105,8 +107,6 @@ class SettingsView extends WatchUi.Menu2 {
                 deleteAnyItem(Config.I_DM_ON);
                 deleteAnyItem(Config.I_DM_OFF);
                 deleteAnyItem(Config.I_HIDE_SECONDS);
-                deleteAnyItem(Config.I_ACCENT_COLOR);
-                deleteAnyItem(Config.I_ACCENT_CYCLE);
                 deleteAnyItem(Config.I_DONE);
                 break;
         }

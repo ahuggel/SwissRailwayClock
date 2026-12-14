@@ -72,6 +72,14 @@ class SettingsView extends WatchUi.Menu2 {
                     addMenuItem(Config.I_PRESSURE_UNIT);
                 }
                 addToggleMenuItem(Config.I_MOVE_BAR);
+                Menu2.addItem(new WatchUi.IconMenuItem(
+                    config.getName(Config.I_ACCENT_COLOR), 
+                    config.getLabel(Config.I_ACCENT_COLOR), 
+                    Config.I_ACCENT_COLOR,
+                    new MenuIcon(MenuIcon.T_CIRCLE, config.getAccentColor(-1, -1, -1), config.colors[Config.C_BACKGROUND]),
+                    {}
+                ));
+                addMenuItem(Config.I_ACCENT_CYCLE);
                 addMenuItem(Config.I_DARK_MODE);
                 //Fallthrough
             case Config.I_DARK_MODE:
@@ -91,14 +99,6 @@ class SettingsView extends WatchUi.Menu2 {
                     ));
                 }
                 addMenuItem(Config.I_HIDE_SECONDS);
-                Menu2.addItem(new WatchUi.IconMenuItem(
-                    config.getName(Config.I_ACCENT_COLOR), 
-                    config.getLabel(Config.I_ACCENT_COLOR), 
-                    Config.I_ACCENT_COLOR,
-                    new MenuIcon(MenuIcon.T_CIRCLE, config.getAccentColor(-1, -1, -1), config.colors[Config.C_BACKGROUND]),
-                    {}
-                ));
-                addMenuItem(Config.I_ACCENT_CYCLE);
                 if (config.hasCapability(:Alpha)) {
                     addToggleMenuItem(Config.I_3D_EFFECTS); 
                 }
@@ -123,6 +123,8 @@ class SettingsView extends WatchUi.Menu2 {
                 deleteAnyItem(Config.I_COMPLICATION_4);
                 deleteAnyItem(Config.I_PRESSURE_UNIT);
                 deleteAnyItem(Config.I_MOVE_BAR);
+                deleteAnyItem(Config.I_ACCENT_COLOR);
+                deleteAnyItem(Config.I_ACCENT_CYCLE);
                 deleteAnyItem(Config.I_DARK_MODE);
                 // Fallthrough
             case Config.I_DARK_MODE:
@@ -131,8 +133,6 @@ class SettingsView extends WatchUi.Menu2 {
                 deleteAnyItem(Config.I_DM_OFF);
                 deleteAnyItem(Config.I_DM_CONTRAST);
                 deleteAnyItem(Config.I_HIDE_SECONDS);
-                deleteAnyItem(Config.I_ACCENT_COLOR);
-                deleteAnyItem(Config.I_ACCENT_CYCLE);
                 deleteAnyItem(Config.I_3D_EFFECTS);
                 deleteAnyItem(Config.I_DONE);
                 break;
@@ -204,15 +204,15 @@ class SettingsDelegate extends WatchUi.Menu2InputDelegate {
                 _menu.deleteMenu(id);
                 _menu.buildMenu(id);
             }
-            if (Config.I_DM_CONTRAST == id) {
-                // Update the color of the icon
-                var menuIcon = menuItem.getIcon() as MenuIcon;
-                menuIcon.setColor(config.getContrastColor());
-            }
             if (Config.I_ACCENT_COLOR == id) {
                 // Update the color of the icon
                 var menuIcon = menuItem.getIcon() as MenuIcon;
                 menuIcon.setColor(config.getAccentColor(-1, -1, -1));
+            }
+            if (Config.I_DM_CONTRAST == id) {
+                // Update the color of the icon
+                var menuIcon = menuItem.getIcon() as MenuIcon;
+                menuIcon.setColor(config.getContrastColor());
             }
         } else { // I_DM_ON or I_DM_OFF
             // Let the user select the time

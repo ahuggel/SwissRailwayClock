@@ -21,18 +21,18 @@ Details of the available on-device settings and their options. The settings diff
 | Steps | On<br/>**Off** | Shows the step count since midnight for the current day in number of steps. | Legacy |
 | Calories | On<br/>**Off** | Shows the calories burned so far for the current day in kilocalories (kCal). | Legacy |
 | Move&nbsp;Bar | On<br/>**Off** | Enables the Move Bar. The move bar reminds you to keep moving. After one hour of inactivity, the move bar appears. Additional segments appear after every 15 minutes of inactivity. You can reset the move bar by walking a short distance.| Modern<br/>Amoled |
+| Seconds&nbsp;Color | **Red**<br/>Orange<br/>Yellow<br/>Light&nbsp;Green<br/>Green<br/>Light&nbsp;Blue<br/>Blue<br/>Purple<br/>Pink | The color of the second hand. | Legacy<br/>Modern<br/>Amoled |
+| Change&nbsp;Color | Hourly<br/>Every&nbsp;Minute<br/>Every&nbsp;Second<br/>**Off** | Cycles the second hand color _Hourly_, _Every Minute_ or _Every Second_. | Legacy<br/>Modern<br/>Amoled |
 | Brightness | **White**<br/>Silver<br/>Gray<br/>Slate<br/>Dark | Adjusts the brightness of the foreground color. | Amoled |
-| Marker Color | **Same as Hands**<br/>White<br/>Silver<br/>Gray<br/>Slate<br/>Dark | Adjusts the brightness of the tick marks. *Same as Hands* follows the Brightness setting. | Amoled |
+| Marker&nbsp;Color | **Same as Hands**<br/>White<br/>Silver<br/>Gray<br/>Slate<br/>Dark | Adjusts the brightness of the tick marks. *Same as Hands* follows the Brightness setting. | Amoled |
 | Dimmer | **Scheduled**<br/>In&nbsp;DnD&nbsp;Mode<br/>Off | Allows for a second configuration of the foreground color. _Scheduled_ enables Dimmer mode from the Turn On to the Turn Off time. _In DnD Mode_ couples Dimmer mode with the do not disturb mode of the device. | Amoled |
-| Dark Mode | **Scheduled**<br/>In&nbsp;DnD&nbsp;Mode<br/>On<br/>Off | Changes the watchface colors to a black background with light foreground. _Scheduled_ enables Dark Mode from the Turn On to the Turn Off time. _In DnD Mode_ couples Dark Mode with the do not disturb mode of the device. | Legacy<br/>Modern |
+| Dark&nbsp;Mode | **Scheduled**<br/>In&nbsp;DnD&nbsp;Mode<br/>On<br/>Off | Changes the watchface colors to a black background with light foreground. _Scheduled_ enables Dark Mode from the Turn On to the Turn Off time. _In DnD Mode_ couples Dark Mode with the do not disturb mode of the device. | Legacy<br/>Modern |
 | Turn&nbsp;On | _Time_&nbsp;(**22:00**) | The time when Dark Mode/Dimmer mode is enabled if it is set to _Scheduled_. | Legacy<br/>Modern<br/>Amoled |
 | Turn&nbsp;Off | _Time_&nbsp;(**07:00**) | The time when Dark Mode/Dimmer mode is disabled if it is set to _Scheduled_. | Legacy<br/>Modern<br/>Amoled |
 | Level | White<br/>Silver<br/>**Gray**<br/>Slate<br/>Dark | Determines the foreground color in Dimmer mode. | Amoled |
 | Contrast | White<br/>**Light&nbsp;Gray**<br/>Dark&nbsp;Gray | Determines the foreground color in Dark Mode. | Modern |
 | Seconds&nbsp;Disappear | **In&nbsp;Dark&nbsp;Mode**<br/>Always<br/>Never | Disables the second hand in low-power mode, after about 30s to save battery. With the _In Dark Mode_ option, the second hand only disappears when Dark Mode is enabled. From the next full minute after the second hand disappeared, only the hour and minute hands are drawn. | Legacy<br/>Modern |
 | Indicators&nbsp;Disappear | **In&nbsp;Dimmer&nbsp;Mode**<br/>Always<br/>Never | Disables all indicators in always-on (low-power) mode, only the hour and minute hands are drawn, to save battery. With the _In Dimmer Mode_ option, the indicators are only disabled when Dimmer mode is active. | Amoled |
-| Seconds&nbsp;Color | **Red**<br/>Orange<br/>Yellow<br/>Light&nbsp;Green<br/>Green<br/>Light&nbsp;Blue<br/>Blue<br/>Purple<br/>Pink | The color of the second hand. | Legacy<br/>Modern<br/>Amoled |
-| Change&nbsp;Color | Hourly<br/>Every&nbsp;Minute<br/>Every&nbsp;Second<br/>**Off** | Cycles the second hand color _Hourly_, _Every Minute_ or _Every Second_. | Legacy<br/>Modern<br/>Amoled |
 | 3D&nbsp;Effects** | **On**<br/>Off | Shows a semi-transparent shadow for the watch hands. | Modern |
 
 \* The default value is highlighted in **bold**.\
