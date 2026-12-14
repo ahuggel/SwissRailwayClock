@@ -22,6 +22,7 @@ Details of the available on-device settings and their options. The settings diff
 | Calories | On<br/>**Off** | Shows the calories burned so far for the current day in kilocalories (kCal). | Legacy |
 | Move&nbsp;Bar | On<br/>**Off** | Enables the Move Bar. The move bar reminds you to keep moving. After one hour of inactivity, the move bar appears. Additional segments appear after every 15 minutes of inactivity. You can reset the move bar by walking a short distance.| Modern<br/>Amoled |
 | Brightness | **White**<br/>Silver<br/>Gray<br/>Slate<br/>Dark | Adjusts the brightness of the foreground color. | Amoled |
+| Marker Color | **Same as Hands**<br/>White<br/>Silver<br/>Gray<br/>Slate<br/>Dark | Adjusts the brightness of the tick marks. *Same as Hands* follows the Brightness setting. | Amoled |
 | Dimmer | **Scheduled**<br/>In&nbsp;DnD&nbsp;Mode<br/>Off | Allows for a second configuration of the foreground color. _Scheduled_ enables Dimmer mode from the Turn On to the Turn Off time. _In DnD Mode_ couples Dimmer mode with the do not disturb mode of the device. | Amoled |
 | Dark Mode | **Scheduled**<br/>In&nbsp;DnD&nbsp;Mode<br/>On<br/>Off | Changes the watchface colors to a black background with light foreground. _Scheduled_ enables Dark Mode from the Turn On to the Turn Off time. _In DnD Mode_ couples Dark Mode with the do not disturb mode of the device. | Legacy<br/>Modern |
 | Turn&nbsp;On | _Time_&nbsp;(**22:00**) | The time when Dark Mode/Dimmer mode is enabled if it is set to _Scheduled_. | Legacy<br/>Modern<br/>Amoled |
